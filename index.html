@@ -1,474 +1,313 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0c0d16">
-<meta name="description" content="Schulprojekt: Was ist Computerspielsucht, welche Warnsignale gibt es und wo bekommst du Hilfe?">
-<meta property="og:title" content="Spielsucht erkennen – Sucht hat viele Gesichter">
-<meta property="og:description" content="Schulprojekt: Was ist Computerspielsucht und wo bekommst du Hilfe?">
-<meta property="og:image" content="bild1.jpg">
-<meta property="og:type" content="website">
-<title>Spielsucht erkennen – Sucht hat viele Gesichter</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600&family=Bangers&family=Fredoka:wght@600&family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0c0d16;--text:#f1f1f8;--muted:#b3b6d2;--acc:#8b6bff;--hs:0;--w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 0h100v8c-15 14-30-8-50 2S15 16 0 8z'/%3E%3C/svg%3E")}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:1.2rem/1.55 Barlow,system-ui,sans-serif;overflow-x:hidden}
-body.locked{overflow:hidden}
-h1,h2,h3,.num,.phone,.big{font-family:Anton,Impact,sans-serif;font-weight:400}
-.rv{--p:1}
-/* Passwort */
-#lock-screen{position:fixed;inset:0;background:#0c0d16;z-index:9999;display:flex;align-items:center;justify-content:center;transition:opacity .8s,transform .8s}
-#lock-screen.hide{opacity:0;transform:scale(1.1);pointer-events:none}
-.lock-box{background:#1a1c2b;padding:2.5rem 2rem;border-radius:20px;border:2px solid #2a2d4a;text-align:center;max-width:450px;width:90%}
-.lock-box h2{font-size:2.5rem;color:var(--acc);margin-bottom:1rem;line-height:1.1}
-.lock-box p{color:var(--muted);margin-bottom:1.5rem;font-size:1.1rem}
-.lock-box .hint{display:block;margin:0;font-size:.9rem;color:#6b7280;border-top:1px solid #2a2d4a;padding-top:1rem}
-.lock-box input{width:100%;padding:1rem;border-radius:10px;border:2px solid #2a2d4a;background:#0c0d16;color:#fff;font-size:1.2rem;text-align:center;margin-bottom:1rem;outline:none}
-.lock-box input:focus{border-color:var(--acc)}
-.lock-box button{width:100%;padding:1rem;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:600;font-size:1.2rem;cursor:pointer}
-.error-msg{color:#ff4d4d!important;font-size:1rem!important;opacity:0;transition:opacity .3s}
-.shake{animation:shake .4s}
-@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
-/* XP-Leiste, Toast, Navigation */
-#xp{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:.7rem;padding:.3rem .9rem;background:rgba(12,13,22,.92);font:700 .75rem 'Space Mono',monospace;color:var(--acc)}
-#xp div{flex:1;height:8px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden}
-#prog{display:block;height:100%;background:var(--acc);transform-origin:left;transform:scaleX(0);transition:background .5s}
-#ts{position:fixed;top:2.8rem;left:50%;z-index:30;translate:-50% -250%;background:var(--acc);color:#0c0d16;font-weight:600;padding:.7rem 1.3rem;border-radius:30px;transition:translate .4s;pointer-events:none;max-width:92vw;text-align:center;font-size:1.05rem}
-#ts.on{translate:-50% 0}
-nav{position:sticky;top:1.8rem;z-index:10;background:rgba(12,13,22,.9);backdrop-filter:blur(8px);display:flex;gap:1.3rem;overflow-x:auto;padding:1rem 1.2rem;white-space:nowrap;font-size:1rem;transition:transform .3s}
-nav.hide-nav{transform:translateY(-200%)}
-nav a{color:var(--muted);text-decoration:none;font-weight:600;transition:color .3s}
-nav a:hover,nav a.act{color:var(--acc)}
-#fx{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
-.ghost{padding:.45rem;text-align:center;font-size:.72rem;letter-spacing:.4em;color:rgba(255,255,255,.09);user-select:none}
-/* Hero */
-.aur{position:absolute;top:0;left:0;right:0;height:110vh;overflow:hidden;pointer-events:none}
-.aur i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 12s ease-in-out infinite alternate;translate:0 calc(var(--hs)*160px)}
-.aur i:nth-child(1){width:50vw;height:50vw;left:-10vw;top:5vh;background:#8b6bff}
-.aur i:nth-child(2){width:40vw;height:40vw;right:-8vw;top:30vh;background:#ff4fa3;animation-delay:-4s}
-.aur i:nth-child(3){width:34vw;height:34vw;left:30vw;top:60vh;background:#3df5ff;opacity:.3;animation-delay:-8s}
-@keyframes drift{to{transform:translate(8vw,-6vh) scale(1.25)}}
-.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:5rem 1.4rem 4rem;max-width:1000px;margin:auto;position:relative;z-index:1}
-.hero h1{font-size:clamp(3.4rem,13vw,9rem);line-height:1.02;margin-bottom:1.5rem;transform-origin:left center;translate:0 calc(var(--hs)*-90px);scale:calc(1 + var(--hs)*.35);opacity:calc(1 - var(--hs)*1.1);animation:rise 1s both}
-.hero h1 span{display:inline-block;color:#8b6bff;animation:glitch 3.5s infinite}
-@keyframes glitch{0%,90%,100%{transform:none;text-shadow:none}92%{transform:translate(-4px,2px);text-shadow:4px 0 #ffb429,-4px 0 #3df5ff}95%{transform:translate(4px,-2px);text-shadow:-4px 0 #ffb429,4px 0 #3df5ff}}
-.hero p{font-size:1.5rem;color:var(--muted);max-width:30ch;opacity:calc(1 - var(--hs)*1.6);animation:rise 1s .35s both}
-.btn{display:inline-block;margin-top:2.5rem;background:#ffb429;color:#1a1200;font-weight:600;padding:1rem 1.6rem;border-radius:10px;text-decoration:none;width:fit-content;animation:rise 1s .6s both,ring 2.4s 1.6s infinite;transition:transform .2s}
-.btn:hover{transform:scale(1.05) rotate(-2deg)}
-@keyframes rise{from{opacity:0;filter:blur(14px);transform:translateY(50px)}}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,180,41,.6)}100%{box-shadow:0 0 0 24px transparent}}
-.tick{position:relative;z-index:2;overflow:hidden;background:var(--acc);color:#0c0d16;font:2.4rem/1 Anton,sans-serif;padding:.7rem 0;white-space:nowrap;rotate:-2deg;scale:1.06;margin:-1rem 0 3rem;transition:background .5s}
-.tick .tr{width:max-content;translate:calc(var(--sy,0)*-.7px) 0}
-/* Sektionen: Grundlage + Wellen */
-section{position:relative;overflow:clip;padding:8rem 1.4rem 6rem;background:linear-gradient(180deg,var(--b1),var(--b2));color:var(--text)}
-section::before{content:'';position:absolute;top:-1px;left:0;right:0;height:56px;background:var(--pb);z-index:2;-webkit-mask:var(--w) 0 0/100% 100% no-repeat;mask:var(--w) 0 0/100% 100% no-repeat}
-.t2,.t4,.t6{--w:linear-gradient(to bottom right,#000 50%,#0000 50%)}
-.wrap{position:relative;max-width:960px;margin:auto}
-.num{position:absolute;top:-1rem;right:0;font-size:clamp(9rem,34vw,24rem);line-height:1;color:transparent;-webkit-text-stroke:2px var(--c);opacity:.2;pointer-events:none;translate:0 var(--py,0px)}
-.tag{display:inline-block;border:2px solid var(--c);color:var(--c);padding:.2rem .9rem;border-radius:30px;font-size:1rem;font-weight:600;margin-bottom:1rem}
-h2{position:relative;font-size:clamp(2.8rem,10vw,6rem);line-height:1.02;margin-bottom:2rem}
-.ty{position:absolute;inset:0}
-.hint{position:relative;color:var(--muted);font-size:1.05rem;margin:-1rem 0 1.6rem}
-.cards{position:relative;display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.card{all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:block;background:rgba(255,255,255,.06);border:2px solid var(--c);border-radius:16px;padding:1.5rem;transition:transform .25s,box-shadow .25s}
-.card::after{content:'+';position:absolute;top:.6rem;right:1rem;font:700 1.8rem/1 Barlow,sans-serif;color:var(--c)}
-.card:hover,.card:focus-visible{transform:translateY(-8px)}
-.card h3{font-size:2.2rem;line-height:1.05;color:var(--c);margin-bottom:.5rem;padding-right:1.5rem}
-.card p{font-size:1.15rem}
-.photo{position:relative;margin-top:2rem;border:2px dashed var(--c);border-radius:16px;min-height:160px;display:grid;place-items:center;color:var(--muted);font-size:1rem;overflow:hidden;clip-path:inset(0 calc((1 - var(--p))*50%) round 16px);background:#1a1c2b}
-.photo img{width:100%;display:block;scale:calc(1.3 - var(--p)*.3);max-height:520px;object-fit:cover}
-.photo img+span{display:none;padding:1rem;text-align:center}
-.phone{display:block;width:fit-content;transform-origin:left;font-size:clamp(3.2rem,13vw,7rem);color:var(--c);line-height:1;margin:1.5rem 0;text-decoration:none;animation:pulse 2s infinite}
-@keyframes pulse{50%{text-shadow:0 0 30px var(--c)}}
-/* 1 Neon-Cyberpunk */
-.t1{background:linear-gradient(rgba(217,70,255,.09) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(217,70,255,.09) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(180deg,var(--b1),var(--b2))}
-.t1 h2{letter-spacing:calc((1 - var(--p))*.4em);opacity:var(--p);text-shadow:0 0 22px var(--c)}
-.t1 .card{border:0;border-left:3px solid var(--c);border-bottom:3px solid #ff4fa3;border-radius:0;background:linear-gradient(135deg,rgba(217,70,255,.2),rgba(255,79,163,.08));box-shadow:inset 0 0 30px rgba(217,70,255,.35);clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px));opacity:var(--p);translate:0 calc((1 - var(--p))*110px);filter:blur(calc((1 - var(--p))*10px))}
-.t1 .card:hover{box-shadow:inset 0 0 55px rgba(255,79,163,.6)}
-.t1 .card h3{text-shadow:0 0 14px var(--c)}
-/* 2 Retro-Arcade */
-.t2{background:radial-gradient(rgba(255,255,255,.1) 2px,transparent 2px) 0 0/24px 24px,linear-gradient(180deg,var(--b1),var(--b2))}
-.t2 h2,.t2 h3{font-family:'Press Start 2P',monospace;line-height:1.35}
-.t2 h2{font-size:clamp(1.4rem,5.5vw,3rem);color:var(--c);text-shadow:4px 4px 0 #e63946;translate:calc((1 - var(--p))*-60vw) 0}
-.t2 .card{background:#ffd000;color:#1a1000;border:4px solid #000;border-radius:0;box-shadow:6px 6px 0 #e63946,12px 12px 0 #2b59ff;translate:calc((1 - var(--p))*-90vw) 0;rotate:calc((1 - var(--p))*20deg)}
-.t2 .card:nth-child(even){background:#2b59ff;color:#fff;box-shadow:6px 6px 0 #ffd000,12px 12px 0 #e63946;translate:calc((1 - var(--p))*90vw) 0}
-.t2 .card h3{color:inherit;font-size:1rem}.t2 .card::after{color:inherit}
-.t2 .card:hover,.t2 .card:focus-visible{transform:translate(-5px,-5px)}
-.t2 .tag{border-radius:0;font:.65rem 'Press Start 2P',monospace}
-/* 3 Terminal / Matrix */
-.t3{height:320vh;padding:0;font:1.05rem 'Space Mono',monospace}
-.t3::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 2px,transparent 2px 4px);pointer-events:none;z-index:3}
-.t3 .pin{position:sticky;top:2.4rem;height:calc(100vh - 2.4rem);display:flex;flex-direction:column;justify-content:center;gap:1.5rem;overflow:clip}
-.t3 .wrap{width:100%;padding:0 1.4rem}
-.t3 h2,.t3 h3{font-family:'Space Mono',monospace;font-weight:700}
-.t3 h2{font-size:clamp(2rem,7vw,4rem);margin-bottom:0;text-shadow:0 0 14px var(--c)}
-.t3 .cards{display:flex;width:max-content;gap:1.4rem;padding:0 1.4rem;counter-reset:k;translate:calc(var(--hp,0)*-1*max(0px,100% - 100vw))}
-.t3 .card{flex:none;width:min(78vw,430px);counter-increment:k;background:rgba(57,255,106,.06);border:1px solid var(--c);border-radius:0;box-shadow:0 0 18px rgba(57,255,106,.25)}
-.t3 .card::before{content:'[ 0' counter(k) ' ]';display:block;color:var(--c);margin-bottom:.6rem}
-.t3 .card h3{font-size:1.4rem}.t3 .card h3::before{content:'> '}
-.t3 .card p{font-size:1rem}
-.t3 .num{top:auto;bottom:1rem}
-/* 4 Gefahr / Warnschild */
-.t4{padding-bottom:8rem}
-.t4::after{content:'';position:absolute;left:0;right:0;bottom:0;height:22px;background:repeating-linear-gradient(-45deg,#ffd000 0 20px,#111 20px 40px)}
-.t4 h2{text-transform:uppercase;transform-origin:left;scale:calc(2.2 - var(--p)*1.2);opacity:var(--p);text-shadow:0 0 24px var(--c)}
-.t4 .cards{gap:1.8rem}
-.t4 .card{background:#150303;border:3px solid var(--c);border-radius:6px;box-shadow:0 0 0 4px #150303,0 0 0 7px var(--c);opacity:var(--p);scale:calc(3 - var(--p)*2);rotate:calc((1 - var(--p))*-14deg)}
-.t4 .card h3::before{content:'⚠ ';font-family:Barlow,sans-serif;animation:bl 1s steps(2) infinite}
-@keyframes bl{50%{opacity:.15}}
-.t4 .card:hover,.t4 .card:focus-visible{transform:none;animation:shk .35s}
-@keyframes shk{25%{translate:-5px 0}75%{translate:5px 0}}
-/* 5 Glitch */
-.t5 h2,.t5 h3{text-shadow:3px 0 #ff2d6f,-3px 0 #2df5ff}
-.t5 h2{opacity:var(--p);animation:gh 3.5s infinite}
-@keyframes gh{0%,92%,100%{transform:none}94%{transform:translate(-5px,2px) skewX(4deg)}97%{transform:translate(5px,-2px)}}
-.t5 .card{border:2px solid var(--c);border-radius:0;background:rgba(184,169,232,.08);clip-path:polygon(0 5%,4% 0,58% 3%,100% 0,97% 48%,100% 100%,42% 96%,0 100%,3% 52%);padding:2rem 1.8rem;opacity:var(--p);translate:calc((1 - var(--p))*-70px) 0;filter:blur(calc((1 - var(--p))*8px)) grayscale(calc(1 - var(--p)))}
-.t5 .card:hover{animation:gl .4s steps(2) 2}
-@keyframes gl{25%{transform:translate(-4px,2px) skewX(3deg)}50%{transform:translate(4px,-2px)}75%{transform:translate(-2px,0) skewX(-3deg)}}
-/* 6 Frisch / Bubbles */
-.t6{--text:#0b2b3a;--muted:#3a6270}
-.t6 h2,.t6 h3{font-family:Fredoka,sans-serif;font-weight:600}
-.t6 h2{font-size:clamp(2.6rem,9vw,5.4rem);opacity:var(--p);translate:0 calc((1 - var(--p))*60px)}
-.t6 .card{background:#fff;color:#0b2b3a;border:0;border-radius:48px;padding:2rem 2rem 2rem 2.2rem;box-shadow:0 14px 34px rgba(15,181,160,.28);scale:calc(.6 + var(--p)*.4);opacity:var(--p)}
-.t6 .card:nth-child(2){border-radius:48px 48px 48px 12px}.t6 .card:nth-child(3){border-radius:48px 12px 48px 48px}
-.t6 .card h3{font-size:1.9rem}
-.t6 .num{opacity:.35}.t6 .photo{background:#fff}
-/* 7 Warm */
-.t7 h2{scale:calc(.7 + var(--p)*.3);transform-origin:left;opacity:var(--p);text-shadow:0 0 40px rgba(255,179,71,.6)}
-.t7 .phone{scale:calc(.35 + var(--p)*.65)}
-.t7 .cards{grid-template-columns:1fr}
-.t7 .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:.6rem 1.5rem;align-items:center;background:linear-gradient(135deg,#ffc15e,#ff8a5c);color:#2a1000;border:0;border-radius:36px;padding:1.8rem 3rem 1.8rem 2rem;box-shadow:0 0 44px rgba(255,179,71,.4);translate:calc((1 - var(--p))*-100vw) 0;opacity:calc(.3 + var(--p)*.7)}
-.t7 .card:nth-child(even){translate:calc((1 - var(--p))*100vw) 0}
-.t7 .card h3{color:#2a1000;margin:0}.t7 .card::after{color:#2a1000;top:50%;translate:0 -50%}
-/* Slider + Quiz */
-.w{position:relative;margin-top:2.6rem;padding:1.6rem;border:2px solid var(--c);border-radius:16px;background:rgba(0,0,0,.4);color:#f1f1f8;transition:box-shadow .3s,border-color .3s}
-.w h3{font-size:2rem;margin-bottom:.8rem;color:var(--c)}
-.w button{all:unset;cursor:pointer;background:var(--c);color:#0c0d16;font-weight:600;padding:.7rem 1.4rem;border-radius:10px;margin:.3rem .5rem 0 0}
-.w input{width:100%;accent-color:var(--c)}
-.big{font-size:2.4rem;color:var(--c)}
-.mt{height:14px;border-radius:8px;background:rgba(255,255,255,.15);overflow:hidden;margin:.8rem 0}
-.mt i{display:block;height:100%;width:var(--f,0%);background:var(--c);transition:width .5s,background .3s}
-.q{min-height:5.5rem;font-size:1.3rem}
-.w .hint{margin:0 0 1rem}
-/* Dialog */
-dialog{margin:auto;width:min(92vw,640px);border:3px solid var(--c);border-radius:20px;background:#12131f;color:var(--text);padding:2rem;box-shadow:0 0 80px color-mix(in srgb,var(--c) 40%,transparent)}
-dialog[open]{animation:pop .3s}
-dialog::backdrop{background:rgba(5,5,12,.75);backdrop-filter:blur(6px)}
-@keyframes pop{from{opacity:0;transform:scale(.88) translateY(30px)}}
-dialog h3{font-size:clamp(2.2rem,8vw,3.4rem);color:var(--c);line-height:1.05;margin-bottom:1rem}
-dialog p{font-size:1.3rem;margin-bottom:1.5rem}
-dialog button{all:unset;cursor:pointer;background:var(--c);color:#0c0d16;font-weight:600;padding:.8rem 1.4rem;border-radius:10px}
-dialog .dbtns button:not(#dx){background:0;color:var(--c);border:2px solid var(--c);padding:.6rem 1rem}
-#dc{display:block;color:var(--c);font-weight:600;margin-bottom:.4rem}
-.dbtns{display:flex;gap:.7rem;flex-wrap:wrap}
-dialog.d2{border-radius:0;box-shadow:10px 10px 0 #e63946}dialog.d2 h3{font:1.5rem/1.4 'Press Start 2P',monospace}
-dialog.d3{border-radius:0;border-style:dashed;font-family:'Space Mono',monospace}
-dialog.d6{background:#fff;color:#0b2b3a;border-radius:48px}
-dialog button:focus-visible,.btn:focus-visible,.card:focus-visible,.w button:focus-visible,#ctl button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-/* Steuerung unten */
-#ctl{position:fixed;left:1rem;bottom:1rem;z-index:12;display:flex;gap:.5rem}
-#ctl button,#top{width:52px;height:52px;border:0;border-radius:50%;background:rgba(12,13,22,.88);color:var(--acc);font-size:1.4rem;cursor:pointer}
-#top{position:fixed;right:1rem;bottom:1rem;z-index:12;opacity:0;pointer-events:none;scale:.6;transition:opacity .3s,scale .3s}
-#top.on{opacity:1;pointer-events:auto;scale:1}
-#top svg{position:absolute;inset:0}#top b{position:relative;font:700 1.4rem Barlow,sans-serif}
-/* v2: Pop-Art (Sektion 2), Hero, Seiten-Blättern, Extras */
-.t2{--text:#16122b;--muted:#3b2f5e;background:radial-gradient(rgba(255,46,147,.35) 2.5px,transparent 3px) 0 0/22px 22px,linear-gradient(180deg,var(--b1),var(--b2))}
-.t2 h2,.t2 h3{font-family:Bangers,Impact,sans-serif;letter-spacing:.04em;line-height:1.05}
-.t2 h2{font-size:clamp(2.6rem,9vw,5.6rem);color:#16122b;text-shadow:3px 3px 0 #fff,6px 6px 0 var(--c)}
-.t2 .card,.t2 .card:nth-child(even){background:#fff;color:#16122b;border-color:#16122b;box-shadow:8px 8px 0 #16122b}
-.t2 .card:nth-child(2){background:#ff4fa3}.t2 .card:nth-child(3){background:#18d6ff}.t2 .card:nth-child(4){background:#b6ff3b}
-.t2 .card h3{font-size:2.1rem}
-.t2 .tag{background:#16122b;color:#ffe14d;border-color:#16122b;border-radius:0;font:1.1rem Bangers,sans-serif;letter-spacing:.06em}
-dialog{overflow:visible}
-.pgc{position:absolute;inset:0;padding:2rem;background:inherit;border-radius:inherit;pointer-events:none;z-index:3;backface-visibility:hidden;box-shadow:0 10px 40px rgba(0,0,0,.45)}
-.pgc>span{display:block;font-weight:600;margin-bottom:.4rem;color:var(--c)}
-dialog.d2{background:#ffe14d;color:#16122b;border:4px solid #16122b;box-shadow:10px 10px 0 #ff2e93}
-dialog.d2 h3{font:2.6rem/1.05 Bangers,sans-serif;letter-spacing:.04em;color:#16122b}
-dialog.d2 #dc,dialog.d2 .pgc>span{color:#ff2e93}
-dialog.d2 button{background:#16122b;color:#ffe14d}
-dialog.d2 .dbtns button:not(#dx){background:0;color:#16122b;border:3px solid #16122b}
-.hero{display:block;max-width:none;margin:0;padding:0;min-height:0;overflow:clip}
-.hin{max-width:1000px;margin:auto;min-height:100vh;padding:5rem 1.4rem 6rem;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1;transform:perspective(1000px) rotateY(calc(var(--mx,0)*7deg)) rotateX(calc(var(--my,0)*-5deg));transition:transform .2s}
-.hero h1{font-size:clamp(2.6rem,8vw,6.4rem)}
-.hero h1 span{background:linear-gradient(90deg,#8b6bff,#ff4fa3,#3df5ff,#8b6bff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:glitch 3.5s infinite,sh 5s linear infinite}
-@keyframes sh{to{background-position:300% 0}}
-.hud{font:700 .9rem 'Space Mono',monospace;letter-spacing:.14em;color:var(--acc);margin-bottom:1.2rem}
-.floor{position:absolute;left:-60%;right:-60%;bottom:-2px;height:50%;background:linear-gradient(rgba(217,70,255,.55) 2px,transparent 2px) 0 0/90px 90px,linear-gradient(90deg,rgba(217,70,255,.55) 2px,transparent 2px) 0 0/90px 90px;transform:perspective(420px) rotateX(68deg);transform-origin:50% 100%;-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%);animation:flr 1.6s linear infinite;pointer-events:none}
-@keyframes flr{to{background-position:0 90px,0 0}}
-.fl{position:absolute;z-index:0;font-size:clamp(2.4rem,6vw,4.4rem);filter:drop-shadow(0 0 18px var(--acc));animation:flt 6s ease-in-out infinite;translate:0 calc(var(--hs)*-120px)}
-.f1{top:16%;right:9%}.f2{top:46%;right:22%;animation-delay:-2s}.f3{top:12%;right:32%;animation-delay:-4s}
-@keyframes flt{50%{transform:translateY(-22px) rotate(8deg)}}
-.card:hover,.card:focus-visible{transform:perspective(800px) translateY(-8px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
-@keyframes hue{to{filter:hue-rotate(360deg)}}
-html.rb :is(main,.hero){animation:hue 5s linear infinite}
-@media(prefers-reduced-motion:reduce){.floor,.fl{animation:none}}
-/* Hell-Modus */
-html.light body{background:#f3f4fb}
-html.light :is(main,.hero,footer,nav,.tick,dialog,.ghost),html.light img{filter:invert(1) hue-rotate(180deg)}
-/* Footer */
-footer{position:relative;z-index:6;padding:3rem 1.4rem;color:var(--muted);font-size:1rem;background:#0c0d16}
-footer a{color:var(--text)}
-.credit{margin-top:1.2rem;padding:1.2rem;border:1px solid #2a2d4a;border-radius:12px}
-.credit p{margin-bottom:.6rem}
-.share-btn{display:inline-flex;align-items:center;gap:.5rem;background:#2a2d4a;color:#fff;border:0;padding:.8rem 1.5rem;border-radius:10px;font:600 1.1rem Barlow,sans-serif;cursor:pointer;margin-top:2rem;transition:background .3s,transform .2s}
-.share-btn:hover{background:var(--acc);transform:translateY(-2px)}
-.share-btn svg{width:20px;height:20px;fill:currentColor}
-@media(max-width:640px){.t7 .card{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.hero h1 span,.phone,dialog[open],.t4 .card h3::before,.t5 h2{animation:none}html{scroll-behavior:auto}.t3{height:auto;padding:6rem 1.4rem}.t3 .pin{position:static;height:auto}.t3 .cards{width:auto;flex-wrap:wrap;translate:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="Spielsucht erkennen: Ursachen, Warnsignale, Folgen, Prävention und Hilfe bei problematischem Gaming. Ein interaktives Schulprojekt.">
+  <meta property="og:title" content="Spielsucht erkennen – Mehr als nur ein Spiel">
+  <meta property="og:description" content="Ein interaktives Schulprojekt über Gaming, Kontrolle und Gesundheit.">
+  <meta property="og:image" content="bild1.jpg">
+  <meta property="og:type" content="website">
+  <title>Spielsucht erkennen – Mehr als nur ein Spiel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#101522;--surface:#171f30;--surface2:#1d2940;--ink:#f4f6fb;--muted:#a9b4c8;--line:rgba(255,255,255,.11);--accent:#8d9eff;--accent2:#62e0c1;--warm:#ffca82;--danger:#ff8c91;--radius:22px;--max:1160px;--shadow:0 24px 70px rgba(0,0,0,.28)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:hidden}body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 12% 8%,rgba(103,125,255,.15),transparent 34%),radial-gradient(ellipse at 88% 40%,rgba(67,211,181,.09),transparent 32%)}a{color:inherit}button,input{font:inherit}button{cursor:pointer}img{max-width:100%;display:block}::selection{background:var(--accent);color:#101522}
+    .progress{height:3px;position:fixed;z-index:50;top:0;left:0;width:100%;background:transparent}.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+    .topbar{position:sticky;top:0;z-index:40;background:rgba(16,21,34,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.navwrap{max-width:var(--max);margin:auto;padding:0 24px;min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font:700 15px "Space Grotesk",sans-serif;letter-spacing:.02em}.brandmark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#111827;font-weight:800}.navlinks{display:flex;align-items:center;gap:22px;overflow:auto;scrollbar-width:none}.navlinks::-webkit-scrollbar{display:none}.navlinks a{font-size:13px;font-weight:700;color:var(--muted);text-decoration:none;white-space:nowrap;transition:color .2s}.navlinks a:hover,.navlinks a.active{color:var(--ink)}.navlinks a.active::after{content:"";display:block;height:2px;background:var(--accent2);margin-top:5px;border-radius:2px}
+    .hero{max-width:var(--max);min-height:660px;margin:auto;padding:110px 24px 100px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:60px;position:relative}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--accent2);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}.eyebrow::before{content:"";width:26px;height:1px;background:currentColor}.hero h1{font:700 clamp(52px,7vw,92px)/.99 "Space Grotesk",sans-serif;letter-spacing:-.075em;margin:24px 0}.hero h1 em{font-style:normal;color:var(--accent)}.hero-copy{max-width:570px;color:var(--muted);font-size:18px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid transparent;border-radius:999px;padding:13px 20px;text-decoration:none;font-weight:700;font-size:14px;transition:transform .2s,background .2s,border-color .2s}.btn:hover{transform:translateY(-2px)}.btn-primary{background:var(--accent);color:#101522}.btn-secondary{border-color:var(--line);color:var(--ink);background:rgba(255,255,255,.035)}.hero-note{margin-top:24px;color:#7f8ba2;font-size:12px}.hero-art{position:relative;min-height:430px;display:grid;place-items:center}.hero-art::before{content:"";position:absolute;width:82%;aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,rgba(141,158,255,.2),rgba(98,224,193,.08));filter:blur(8px)}.hero-photo{position:relative;width:min(100%,430px);height:430px;object-fit:cover;border-radius:32px;border:1px solid rgba(255,255,255,.2);box-shadow:var(--shadow);transform:rotate(2deg)}.float-card{position:absolute;z-index:2;bottom:22px;left:-18px;max-width:225px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:rgba(23,31,48,.94);backdrop-filter:blur(12px);box-shadow:var(--shadow)}.float-card strong{display:block;font:600 25px "Space Grotesk",sans-serif;color:var(--accent2)}.float-card span{font-size:12px;color:var(--muted)}
+    .ticker{overflow:hidden;border-block:1px solid var(--line);background:rgba(255,255,255,.025)}.ticker-track{display:flex;gap:36px;width:max-content;padding:17px 0;animation:marquee 35s linear infinite;color:#d4dbea;font:600 12px "Space Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase}.ticker-track span::after{content:"✳";color:var(--accent2);margin-left:36px}@keyframes marquee{to{transform:translateX(-50%)}}
+    main{overflow:hidden}.section{max-width:var(--max);margin:auto;padding:105px 24px}.section-head{max-width:720px;margin-bottom:42px}.kicker{color:var(--accent2);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}.section h2{font:700 clamp(38px,5vw,62px)/1.04 "Space Grotesk",sans-serif;letter-spacing:-.06em;margin:13px 0 18px}.section-intro{max-width:680px;color:var(--muted);font-size:17px}.section-no{display:inline-flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.12em}.section-no::before{content:"";width:28px;height:1px;background:var(--accent)}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.info-card{min-height:220px;padding:25px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));transition:transform .25s,border-color .25s,background .25s;position:relative;overflow:hidden}.info-card:hover{transform:translateY(-5px);border-color:rgba(141,158,255,.55);background:linear-gradient(145deg,rgba(141,158,255,.12),rgba(255,255,255,.025))}.card-index{font:600 12px "Space Grotesk",sans-serif;color:var(--accent2);letter-spacing:.1em}.info-card h3{font:600 24px/1.15 "Space Grotesk",sans-serif;margin:26px 0 10px}.info-card p{color:var(--muted);font-size:14px;margin:0}.open-label{position:absolute;right:22px;top:19px;color:var(--muted);font-size:20px}.card-button{position:absolute;inset:0;border:0;background:transparent;color:transparent;font-size:0}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}.image-frame{position:relative}.image-frame img{width:100%;height:420px;object-fit:cover;border-radius:28px;border:1px solid var(--line);box-shadow:var(--shadow)}.image-caption{position:absolute;bottom:16px;left:16px;right:16px;padding:13px 16px;border-radius:14px;background:rgba(16,21,34,.84);backdrop-filter:blur(12px);font-size:12px;color:#dce3f2}.bullet-list{display:grid;gap:18px;margin-top:28px}.bullet{display:grid;grid-template-columns:38px 1fr;gap:14px}.bullet-icon{width:36px;height:36px;border-radius:12px;background:rgba(141,158,255,.13);color:var(--accent);display:grid;place-items:center;font-weight:700}.bullet h3{font:600 18px "Space Grotesk",sans-serif;margin:0 0 4px}.bullet p{margin:0;color:var(--muted);font-size:14px}
+    .feature-band{background:linear-gradient(110deg,rgba(141,158,255,.11),rgba(98,224,193,.06));border-block:1px solid var(--line)}.feature-band .section{padding-top:76px;padding-bottom:76px}.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}.stat{padding:22px;border-left:2px solid var(--accent);background:rgba(255,255,255,.025)}.stat strong{display:block;font:600 27px "Space Grotesk",sans-serif}.stat span{color:var(--muted);font-size:12px}
+    .warning-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.warning{display:flex;gap:15px;align-items:flex-start;padding:21px;border:1px solid rgba(255,140,145,.2);border-radius:18px;background:rgba(255,140,145,.045)}.warning-mark{flex:none;width:30px;height:30px;border-radius:10px;background:rgba(255,140,145,.13);color:var(--danger);display:grid;place-items:center;font-weight:800}.warning h3{font:600 17px "Space Grotesk",sans-serif;margin:0 0 4px}.warning p{margin:0;color:var(--muted);font-size:13px}
+    .interactive{padding:28px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,rgba(141,158,255,.1),rgba(255,255,255,.025));box-shadow:var(--shadow)}.interactive h3{font:600 25px "Space Grotesk",sans-serif;margin:0 0 7px}.interactive>p{color:var(--muted);font-size:14px;margin:0 0 24px}.range-head{display:flex;align-items:end;justify-content:space-between;gap:16px}.range-value{font:600 38px "Space Grotesk",sans-serif;color:var(--accent2)}input[type=range]{width:100%;accent-color:var(--accent2);margin:18px 0}.range-labels{display:flex;justify-content:space-between;color:#8490a6;font-size:11px}.range-result{margin-top:20px;padding:17px;border-radius:15px;background:rgba(16,21,34,.6);color:#dbe3f2;font-size:14px}.note{font-size:12px!important;color:#8290a8!important;margin-top:15px!important}
+    .quiz-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:38px;align-items:start}.quiz-side{position:sticky;top:115px}.quiz-side h2{font-size:clamp(36px,4vw,52px)}.quiz-box{padding:30px;border-radius:26px;background:var(--surface);border:1px solid var(--line)}.quiz-top{display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:12px;font-weight:700}.quiz-progress{height:5px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin:13px 0 26px}.quiz-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s}.quiz-question{font:600 clamp(21px,3vw,29px)/1.25 "Space Grotesk",sans-serif;min-height:100px;margin:0 0 25px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.035);color:var(--ink);padding:14px;font-weight:700;transition:.2s}.answer:hover{border-color:var(--accent);background:rgba(141,158,255,.12)}.quiz-result{display:none}.quiz-result.show{display:block}.result-label{color:var(--accent2);font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.quiz-result h3{font:600 32px "Space Grotesk",sans-serif;margin:8px 0}.quiz-result p{color:var(--muted)}.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.quiz-actions button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:11px 16px;font-weight:700}
+    .help-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;padding:38px;border-radius:28px;background:linear-gradient(135deg,#253451,#18283a);border:1px solid rgba(255,255,255,.14)}.help-panel h2{margin-top:10px}.help-number{font:700 clamp(42px,6vw,68px)/1 "Space Grotesk",sans-serif;color:var(--warm);letter-spacing:-.06em;margin:20px 0}.help-number a{text-decoration:none}.help-details{display:grid;gap:12px;align-content:center}.help-link{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.07);text-decoration:none;font-weight:700;font-size:13px}.help-link:hover{background:rgba(255,255,255,.12)}.sources{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.sources a{font-size:12px;color:#c0cce0;text-underline-offset:3px}
+    footer{border-top:1px solid var(--line);padding:35px 24px;color:var(--muted);font-size:12px}.footer-inner{max-width:var(--max);margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-inner strong{color:var(--ink)}
+    dialog{width:min(600px,calc(100% - 28px));border:1px solid rgba(141,158,255,.45);border-radius:24px;padding:0;background:#182236;color:var(--ink);box-shadow:0 30px 100px rgba(0,0,0,.6)}dialog::backdrop{background:rgba(5,9,17,.78);backdrop-filter:blur(7px)}.modal-inner{padding:32px}.modal-kicker{color:var(--accent2);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}.modal-inner h3{font:600 32px "Space Grotesk",sans-serif;margin:12px 0}.modal-inner p{color:#c0cadd}.modal-actions{display:flex;justify-content:space-between;gap:12px;margin-top:26px}.modal-actions button{border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.05);color:var(--ink);padding:11px 17px;font-weight:700}.modal-actions .close{background:var(--accent);color:#101522;border-color:transparent}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s,transform .65s}.reveal.visible{opacity:1;transform:none}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:30px;padding-top:85px}.hero-art{min-height:350px}.hero-photo{height:350px;width:min(85%,430px)}.float-card{left:2%}.grid{grid-template-columns:repeat(2,1fr)}.split{gap:32px}.quiz-layout{grid-template-columns:1fr}.quiz-side{position:static}.help-panel{grid-template-columns:1fr}}
+    @media(max-width:600px){.navwrap{padding:0 16px;min-height:64px}.brand{font-size:13px}.navlinks{gap:16px;max-width:60vw}.navlinks a{font-size:11px}.hero{padding:72px 20px 65px;min-height:0}.hero h1{font-size:clamp(49px,14vw,76px)}.hero-copy{font-size:16px}.hero-art{min-height:300px}.hero-photo{height:300px;width:88%;border-radius:24px}.float-card{bottom:4px;left:0}.section{padding:75px 20px}.section h2{font-size:42px}.section-intro{font-size:15px}.grid,.warning-grid,.stat-row{grid-template-columns:1fr}.info-card{min-height:170px}.info-card h3{margin-top:18px}.split{grid-template-columns:1fr}.image-frame img{height:290px}.interactive,.quiz-box{padding:22px}.quiz-question{min-height:0}.answers{grid-template-columns:1fr 1fr}.help-panel{padding:25px}.help-number{font-size:48px}.ticker-track{animation-duration:45s}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  </style>
 </head>
-<body class="locked">
- 
-<div id="lock-screen"><div class="lock-box">
-<h2>Geschützter Bereich</h2>
-<p>Dies ist ein Schulprojekt über die Gefahren von <strong>Sucht</strong>.<br>Bitte gib das Passwort ein, um die Seite zu betreten.</p>
-<input type="text" id="pw-input" placeholder="Passwort eingeben..." autocomplete="off">
-<button id="pw-btn">Entsperren</button>
-<p id="pw-error" class="error-msg">Falsches Passwort! Versuche es noch einmal.</p>
-<span class="hint">Tipp: Das Thema dieser Webseite ist das Passwort (auf Deutsch).</span>
-</div></div>
- 
-<div id="xp"><b id="lv">LVL 1/7</b><div><i id="prog"></i></div><span id="xpt">0 XP</span></div>
-<div id="ts" role="status"></div>
-<div class="ghost">Gemacht von Inferno</div>
-<div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
-<nav id="main-nav" aria-label="Navigation"><a href="#definition">Was ist das?</a><a href="#reiz">Warum spielen?</a><a href="#entstehung">Entstehung</a><a href="#warnsignale">Warnsignale</a><a href="#folgen">Folgen</a><a href="#praevention">Schutz</a><a href="#hilfe">Hilfe</a></nav>
- 
-<header class="hero"><div class="floor"></div><span class="fl f1">🎮</span><span class="fl f2">👾</span><span class="fl f3">🕹️</span>
-<div class="hin"><div class="hud">PLAYER 1 · LEVEL 1 · ⏱ <span id="tm">00:00</span></div>
-<h1>Spielen ist okay.<br><span>Nicht mehr aufhören können</span> nicht.</h1>
-<p>Hier erfährst du, wann aus Spaß Sucht wird und wo du Hilfe bekommst.</p>
-<a class="btn" href="#definition">▶ Jetzt starten</a></div>
-</header>
- 
-<div class="tick" aria-hidden="true"><div class="tr"></div></div>
-<main id="main"></main>
- 
-<footer><div class="wrap">
-<p><strong>Quellen:</strong> <a href="https://www.klicksafe.de">klicksafe.de</a> · <a href="https://www.dhs.de">dhs.de</a> · <a href="https://www.drugcom.de">drugcom.de</a></p>
-<div class="credit">
-<p>Autor: Kirill, Klasse 8B, Kellermann-Oberschule<br>Lehrerin: Frau Kuba</p>
-<p>Diese Webseite wurde mit Programmiercode und mit Hilfe von KI erstellt.</p>
-<p>Danke für die Fotos an <strong>ChatGPT</strong>, für den Text an <strong>DeepSeek</strong> und für die Idee und die Organisation des Projekts an <strong>Claude</strong>.</p>
-<p><strong>Hinweis:</strong> Die Seite dient nur zur Information über Abhängigkeit. Sie ersetzt keine ärztliche oder therapeutische Beratung. Für Fehler oder falsch verstandene Inhalte übernehmen die Autoren keine Haftung.</p>
-</div>
-<div style="text-align:center"><button class="share-btn" id="share-btn"><svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>Teilen</button></div>
-</div></footer>
- 
-<dialog id="dlg"><span id="dc"></span><h3 id="dt"></h3><p id="dp"></p><div class="dbtns"><button id="dprev" aria-label="Zurück">←</button><button id="dx">Schließen</button><button id="dnext" aria-label="Weiter">→</button></div></dialog>
-<div id="ctl"><button id="thm" aria-label="Hell oder dunkel">☀</button></div>
-<button id="top" aria-label="Nach oben"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="4"/><circle id="ring" cx="28" cy="28" r="24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8" transform="rotate(-90 28 28)"/></svg><b>↑</b></button>
-<canvas id="fx" aria-hidden="true"></canvas>
- 
-<script>
-var $=function(i){return document.getElementById(i)};
-var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,won=0,tt;
- 
-// Passwort
-var lockScreen=$('lock-screen'),pwInput=$('pw-input');
-function checkPassword(){
-  if(pwInput.value.trim().toLowerCase()==='sucht'){
-    lockScreen.classList.add('hide');document.body.classList.remove('locked');
-    setTimeout(function(){lockScreen.style.display='none'},800);
-  }else{
-    pwInput.classList.add('shake');$('pw-error').style.opacity='1';
-    setTimeout(function(){pwInput.classList.remove('shake')},400);
-    pwInput.value='';pwInput.focus();
-  }
-}
-$('pw-btn').addEventListener('click',checkPassword);
-pwInput.addEventListener('keypress',function(e){if(e.key==='Enter')checkPassword()});
-setTimeout(function(){pwInput.focus()},100);
- 
-// Teilen
-$('share-btn').addEventListener('click',function(){
-  if(navigator.share){navigator.share({title:'Spielsucht erkennen – Sucht hat viele Gesichter',text:'Schulprojekt: Was ist Computerspielsucht und wo bekommst du Hilfe?',url:location.href}).catch(console.error)}
-  else{navigator.clipboard.writeText(location.href);alert('Link wurde in die Zwischenablage kopiert!')}
-});
- 
-// Ton + Vibration
-function beep(){}
-function vib(p){if(navigator.vibrate)navigator.vibrate(p)}
-function toast(m){var t=$('ts');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2400)}
-var SF=[520,660,440,300,380,600,700];
- 
-// Inhalt
-var S=[
-{id:'definition',n:1,tag:'Definition',h:'Was ist Computerspielsucht?',c:'#d946ff',b1:'#0d0221',b2:'#2b0a4d',photo:['bild1.jpg','Jugendlicher am Computer'],items:[
-['Kontrollverlust','Du kannst nicht mehr aufhören.','Computerspielsucht heißt: Man kann nicht mehr aufhören zu spielen, auch wenn es Probleme macht. Das Spielen wird wichtiger als Schule, Freunde, Familie und Schlaf.'],
-['Echte Krankheit','Auch die WHO kennt sie.','Die Weltgesundheitsorganisation (WHO) zählt „Gaming Disorder“ zu den Krankheiten. Typisch sind: Man verliert die Kontrolle, das Spielen ist wichtiger als alles andere und man spielt weiter, obwohl es schadet.'],
-['Hobby oder Sucht?','Der Unterschied ist Kontrolle.','Ein Hobby macht Spaß und du kannst es lassen, wenn etwas anderes wichtiger ist. Bei einer Sucht schaffst du das nicht mehr. Wichtig ist nicht nur, wie viele Stunden du spielst, sondern ob du die Kontrolle hast.']]},
-{id:'reiz',n:2,tag:'Reiz',h:'Warum fangen Menschen an?',c:'#ff2e93',b1:'#ffe14d',b2:'#ffb300',items:[
-['Spaß','Spannend und kreativ.','Spiele sind spannend, fordern dich heraus und lassen dich Neues ausprobieren. Das ist an sich nichts Schlechtes. Das Problem beginnt erst, wenn du nicht mehr aufhören kannst.'],
-['Belohnung','Level, Punkte, Preise.','Spiele geben dir ständig kleine Erfolge. Dabei schüttet das Gehirn Dopamin aus, einen Botenstoff, der gute Laune macht. Man möchte dieses Gefühl immer wieder haben.'],
-['Freunde','Du gehörst dazu.','Viele spielen online im Team. Wer mitspielt, redet mit und gehört dazu. Man will die anderen nicht im Stich lassen und spielt deshalb länger.'],
-['Flucht','Stress kurz vergessen.','Manche spielen, um Stress, Streit oder Langeweile zu vergessen. Das hilft nur kurz. Das Problem bleibt, und man spielt noch mehr.']]},
-{id:'entstehung',n:3,tag:'Entstehung',h:'Wie wird daraus Sucht?',c:'#39ff6a',b1:'#000000',b2:'#02140a',hz:1,items:[
-['Immer mehr','Es wird schleichend mehr.','Die Sucht entsteht langsam. Am Anfang spielst du eine Stunde, dann zwei, dann mehr. Du brauchst immer länger, um dich so gut zu fühlen wie früher.'],
-['Auslöser','Stress und Einsamkeit.','Stress in der Schule, Streit zu Hause, Mobbing oder Einsamkeit machen es wahrscheinlicher, dass man sich ins Spiel flüchtet. Das Spiel wird dann zum Ersatz für gute Gefühle im echten Leben.'],
-['Spieldesign','„Nur noch eine Runde“.','Viele Spiele sind so gebaut, dass man dranbleibt: tägliche Belohnungen, Ranglisten, Spiele ohne Ende und ständig Neues. Das macht es schwerer, aufzuhören.']]},
-{id:'warnsignale',n:4,tag:'Warnsignale',h:'Achtung, wenn du …',c:'#ff3b30',b1:'#1a0000',b2:'#3a0606',x:'q',photo:['bild3.jpg','Jugendlicher spielt spät abends am Computer'],items:[
-['Länger spielst','Länger als geplant.','Du sagst „nur noch kurz“ und spielst dann Stunden. Du schaffst es nicht, dich an deine eigene Zeit zu halten.'],
-['Alles vergisst','Schule, Hobbys, Freunde.','Du lässt Hausaufgaben liegen, gehst nicht mehr zum Training und triffst Freunde nicht mehr, weil du lieber spielst.'],
-['Schlecht drauf bist','Ohne Spiel gereizt.','Wenn du nicht spielen kannst, bist du schlecht gelaunt, nervös oder gereizt. Du denkst die ganze Zeit ans nächste Spiel.'],
-['Lügst','Über die Spielzeit.','Du erzählst anderen, dass du weniger spielst, als es stimmt, oder spielst heimlich. Das ist ein klares Zeichen, dass etwas nicht stimmt.']]},
-{id:'folgen',n:5,tag:'Folgen',h:'Was passiert mit dir?',c:'#b8a9e8',b1:'#1f1d2b',b2:'#2d2a3a',x:'s',items:[
-['Körper','Müde und verspannt.','Zu langes Spielen führt zu Müdigkeit, Kopf- und Rückenschmerzen, trockenen Augen und schlechtem Schlaf. Wer nachts spielt, ist am nächsten Tag nicht fit.'],
-['Psyche','Gereizt und gestresst.','Du wirst schneller wütend, bist gestresst oder fühlst dich ängstlich oder traurig. Viele fühlen sich schlecht, weil sie nicht aufhören können.'],
-['Leben','Noten, Streit, Freunde.','Die Noten werden schlechter, es gibt Streit mit Eltern und Freunden, und echte Kontakte werden weniger. Das kann dich einsam machen.']]},
-{id:'praevention',n:6,tag:'Prävention',h:'So schützt du dich',c:'#0fb5a0',b1:'#effffb',b2:'#d6f1ff',photo:['bild2.jpg','Jugendliche beim Sport'],items:[
-['Zeitlimit','Feste Spielzeit.','Lege vorher fest, wie lange du spielst, und stelle einen Wecker. Spiele erst, wenn Hausaufgaben und Pflichten erledigt sind.'],
-['Pausen','Aufstehen und bewegen.','Mach regelmäßig Pausen: trinken, dich bewegen, frische Luft. Nach der Pause fällt es leichter, ganz aufzuhören.'],
-['Echtes Leben','Freunde und Hobbys.','Triff Freunde in echt und probiere Sport, Musik oder Zeichnen aus. Wer viele Dinge hat, die Spaß machen, hängt weniger an einem Spiel.'],
-['Gefühle','Nicht verdrängen.','Spiele nicht, nur um schlechte Gefühle zu vergessen. Sprich lieber darüber oder mach etwas, das dir guttut.']]},
-{id:'hilfe',n:7,tag:'Hilfe',h:'Du bist nicht allein',c:'#ffb347',b1:'#3a1504',b2:'#a8480c',phone:1,photo:['bild4.jpg','Jugendliche reden miteinander'],items:[
-['Reden','Mit jemandem sprechen.','Sprich mit Eltern, Freunden, Lehrern oder der Schulsozialarbeit. Allein darüber zu reden, ist oft der erste und wichtigste Schritt.'],
-['Nummer gegen Kummer','116 111 anrufen.','Die „Nummer gegen Kummer“ (116 111) ist ein kostenloses Beratungsangebot für Kinder und Jugendliche. Du kannst dort über alles reden, was dich belastet.'],
-['Suchtberatung','Beratung in deiner Nähe.','Suchtberatungsstellen helfen bei Problemen mit Spielen und anderen Abhängigkeiten. Die Beratung ist für Jugendliche und Eltern da. Infos findest du auf dhs.de.'],
-['Selbsttest','Online prüfen.','Auf check-dein-spiel.de kannst du dein eigenes Spielverhalten prüfen und bekommst Tipps. Das ersetzt keinen Arzt, kann aber helfen, es einzuschätzen.']]}
-];
- 
-// Slider + Quiz (HTML)
-var SW='<div class="w" id="sl"><h3>Wie viele Stunden spielst du pro Tag?</h3><input type="range" id="hr" min="0" max="12" value="2" aria-label="Stunden pro Tag"><div class="big"><span id="hv">2</span> Std. pro Tag</div><div class="mt"><i></i></div><p id="ht"></p><p class="hint">Wichtig: Nicht nur die Stunden zählen, sondern ob du aufhören kannst.</p></div>';
-var Q=['Ich spiele oft länger, als ich wollte.','Schule, Hobbys oder Freunde kommen wegen des Spielens zu kurz.','Ohne Spiel bin ich gereizt oder nervös.','Ich sage anderen, dass ich weniger spiele, als es stimmt.','Ich spiele, um Stress oder schlechte Gefühle zu vergessen.','Ich schlafe wegen des Spielens zu wenig.'],qi=0,qs=0;
- 
-// Seiten aufbauen
-var main=$('main'),html='';
-S.forEach(function(s,si){
-var head='<span class="tag rv">'+s.n+' · '+s.tag+'</span><h2 class="rv">'+s.h+'</h2>'
-+(s.phone?'<a class="phone rv" href="tel:116111" aria-label="Nummer gegen Kummer anrufen">116 111</a>':'')
-+(si?'':'<p class="hint rv">Tippe auf eine Karte für mehr Infos.</p>');
-var cards='<div class="cards">';
-s.items.forEach(function(it,i){cards+='<button class="card'+(s.hz?'':' rv')+'" data-s="'+si+'" data-i="'+i+'"><h3>'+it[0]+'</h3><p>'+it[1]+'</p></button>'});
-cards+='</div>';
-var wd=s.x=='q'?'<div class="w" id="qz"></div>':s.x=='s'?SW:'';
-var photo=s.photo?'<div class="photo rv"><img loading="lazy" src="'+s.photo[0]+'" alt="'+s.photo[1]+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\';this.nextElementSibling.innerText=\'Bild fehlt: '+s.photo[0]+'\'"><span style="display:none">Bild fehlt</span></div>':'';
-html+='<section class="t'+s.n+'" id="'+s.id+'" data-c="'+s.c+'" style="--c:'+s.c+';--b1:'+s.b1+';--b2:'+s.b2+';--pb:'+(si?S[si-1].b2:'#0c0d16')+'"><div class="num" aria-hidden="true">'+s.n+'</div>'
-+(s.hz?'<div class="pin"><div class="wrap">'+head+'</div>'+cards+'</div>':'<div class="wrap">'+head+cards+wd+photo+'</div>')+'</section>';
-});
-main.innerHTML=html;
-document.querySelector('.tr').textContent='SPIELEN IST OKAY ✦ ABER MIT KONTROLLE ✦ '.repeat(8);
- 
-// Quiz
-function qz(){var e=$('qz'),T='<h3>Hobby oder Sucht?</h3>';if(!e)return;
-if(qi<Q.length){e.innerHTML=T+'<p class="hint" style="margin:0">Frage '+(qi+1)+' von '+Q.length+'</p><div class="mt" style="--f:'+qi/Q.length*100+'%"><i></i></div><p class="q">'+Q[qi]+'</p><button data-a="1">Ja</button><button data-a="0">Nein</button>'}
-else{var m=qs<2?['Eher Hobby','Du hast dein Spielen gut im Griff. Weiter so!']:qs<4?['Aufpassen','Einige Warnsignale. Setze dir Zeitlimits und sprich mit jemandem.']:['Viele Warnsignale','Sprich mit Eltern, Lehrern oder ruf die Nummer gegen Kummer an: 116 111.'];
-e.innerHTML=T+'<div class="big">'+m[0]+'</div><div class="mt" id="qb"><i></i></div><p>'+qs+' von '+Q.length+' Warnsignalen. '+m[1]+'</p><p class="hint">Das ist kein medizinischer Test und ersetzt keine Beratung.</p><button data-a="r">Nochmal</button>';
-setTimeout(function(){$('qb').style.setProperty('--f',qs/Q.length*100+'%')},60);if(qs<2)boom()}}
-qz();
- 
-// Stunden-Slider
-function sl(){var r=$('hr');if(!r)return;var h=+r.value,w=$('sl');
-$('hv').textContent=h;
-$('ht').textContent=h<3?'Entspannt: Spielen ist hier ein Hobby mit genug Zeit für Schule, Schlaf und Freunde.':h<5?'Aufpassen: Plane feste Pausen ein und achte auf Schlaf und Hausaufgaben.':h<8?'Viel: Für Schule, Sport und Freunde bleibt wenig Zeit. Jetzt gegensteuern!':'Alarm: Das geht auf Kosten von Schlaf, Noten und Gesundheit. Sprich mit jemandem!';
-w.style.setProperty('--c','hsl('+(130-h*10.8)+',85%,58%)');w.style.setProperty('--f',h/12*100+'%');
-w.style.boxShadow='0 0 '+h*5+'px var(--c)';
-if(h>=8&&!reduce){main.animate([{translate:'0 0'},{translate:'-5px 2px'},{translate:'5px -2px'},{translate:'0 0'}],{duration:90,iterations:4});vib(40)}}
-var hr=$('hr');if(hr){hr.addEventListener('input',function(){sl();beep(200+hr.value*60,.06)});sl()}
- 
-// Dialog
-var dlg=$('dlg'),cs=0,ci=0;
-function show(){var s=S[cs],it=s.items[ci];dlg.className='d'+s.n;dlg.style.setProperty('--c',s.c);
-$('dc').textContent=s.items.map(function(_,i){return i==ci?'●':'○'}).join(' ')+'   '+(ci+1)+' / '+s.items.length;$('dt').textContent=it[0];$('dp').textContent=it[2]}
-main.addEventListener('click',function(e){
-var a=e.target.closest('[data-a]');
-if(a){var v=a.dataset.a;if(v=='r'){qi=qs=0}else{qs+=+v;qi++}beep(v=='1'?300:520,.12);vib(v=='1'?[30,40,30]:10);qz();return}
-var b=e.target.closest('.card');if(!b)return;
-cs=+b.dataset.s;ci=+b.dataset.i;show();beep(SF[cs],.1);vib(cs==3?[30,40,30]:15);dlg.showModal()});
-function step(d){var n=S[cs].items.length,g2=document.createElement('div');
-dlg.querySelectorAll('.pgc').forEach(function(x){x.remove()});
-g2.className='pgc';g2.innerHTML=dlg.innerHTML.replace(/ id="(?!dx")\w+"/g,'');
-g2.style.transformOrigin=d>0?'left center':'right center';dlg.appendChild(g2);
-ci=(ci+d+n)%n;show();
-g2.animate([{transform:'perspective(1400px) rotateY(0)',filter:'brightness(1)'},{transform:'perspective(1400px) rotateY('+(d>0?-115:115)+'deg)',filter:'brightness(.45)'}],{duration:650,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=function(){g2.remove()}}
-$('dprev').onclick=function(){step(-1)};$('dnext').onclick=function(){step(1)};
-dlg.addEventListener('keydown',function(e){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
-$('dx').onclick=function(){dlg.close()};
-dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
- 
-// Ton- und Hell/Dunkel-Schalter
-$('thm').onclick=function(){var l=document.documentElement.classList.toggle('light');this.textContent=l?'🌙':'☀'};
- 
-// Überschriften tippen
-document.querySelectorAll('section h2').forEach(function(h){var t=h.textContent;h._t=t;h.setAttribute('aria-label',t);h.innerHTML='<span style="visibility:hidden">'+t+'</span><span class="ty" aria-hidden="true"></span>'});
-var tio=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;tio.unobserve(x.target);var h=x.target,o=h.querySelector('.ty'),i=0;
-if(reduce){o.textContent=h._t;return}
-(function f(){i++;o.textContent=h._t.slice(0,i)+(i<h._t.length?'▌':'');if(i<h._t.length)setTimeout(f,45)})()})},{threshold:.5});
-document.querySelectorAll('section h2').forEach(function(h){tio.observe(h)});
- 
-// Zähler 116 111
-var ph=document.querySelector('.phone');
-if(ph)new IntersectionObserver(function(es,o){if(!es[0].isIntersecting)return;o.disconnect();var t0=performance.now();
-(function f(n){var k=reduce?1:Math.min((n-t0)/1600,1),v=String(Math.round(116111*(1-Math.pow(1-k,3)))).padStart(6,'0');ph.textContent=v.slice(0,3)+' '+v.slice(3);if(k<1)requestAnimationFrame(f)})(t0)},{threshold:.5}).observe(ph);
- 
-// Scroll
-var root=document.documentElement,secs=[].slice.call(document.querySelectorAll('section')),rvs=[].slice.call(document.querySelectorAll('.rv')),prog=$('prog'),links=[].slice.call(document.querySelectorAll('nav a'));
-var acc='#8b6bff',cur=0,seen={},ring=$('ring'),topb=$('top'),nav=$('main-nav'),lastY=0;
-addEventListener('scroll',function(){nav.classList.toggle('hide-nav',scrollY>lastY&&scrollY>100);lastY=scrollY<0?0:scrollY},{passive:true});
-var so=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;
-acc=x.target.dataset.c;cur=secs.indexOf(x.target)+1;root.style.setProperty('--acc',acc);
-links.forEach(function(a){a.classList.toggle('act',a.getAttribute('href')==='#'+x.target.id)});
-$('lv').textContent='LVL '+cur+'/7';
-if(!seen[cur]){seen[cur]=1;toast('⬆ LEVEL '+cur+': '+S[cur-1].tag);beep(400+cur*80,.15)}})},{rootMargin:'-45% 0px -45% 0px'});
-secs.forEach(function(s){so.observe(s)});
-function clamp(v){return v<0?0:v>1?1:v}
-function onScroll(){
-var vh=innerHeight,h=root.scrollHeight-vh,end=scrollY+vh>=root.scrollHeight-2,pr=h>0?clamp(scrollY/h):0;
-prog.style.transform='scaleX('+pr+')';$('xpt').textContent=Math.round(pr*700)+' XP';
-ring.style.strokeDashoffset=150.8*(1-pr);topb.classList.toggle('on',scrollY>vh*.5);
-if(end&&!won&&scrollY>0){won=1;boom();toast('🏆 Achievement unlocked: Du weißt jetzt Bescheid!');vib([60,40,60]);beep(880,.3)}
-if(reduce)return;
-root.style.setProperty('--hs',clamp(scrollY/(vh*.9)).toFixed(3));root.style.setProperty('--sy',scrollY.toFixed(0));
-rvs.forEach(function(e){var r=e.getBoundingClientRect();if(r.top>vh*1.3||r.bottom<-vh*.3)return;
-e.style.setProperty('--p',(end?1:clamp((vh-r.top)/(vh*.55))).toFixed(3))});
-secs.forEach(function(s){var r=s.getBoundingClientRect();if(r.top>vh||r.bottom<0)return;
-s.style.setProperty('--py',(-r.top*.25)+'px');
-if(s.classList.contains('t3'))s.style.setProperty('--hp',clamp(-r.top/(r.height-vh)).toFixed(3))})}
-var tk=0;addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(function(){tk=0;onScroll()})},{passive:true});
-addEventListener('resize',onScroll);onScroll();
-topb.onclick=function(){scrollTo({top:0,behavior:reduce?'auto':'smooth'})};
- 
-// Extras: Konfetti, Konami-Code, Karten-Kippen, Hero-Tilt, Pausen-Timer, Wischen
-var K=[],ks=[],hin=document.querySelector('.hin'),T0=Date.now(),sx=0;
-function boom(){for(var i=0;i<90;i++)K.push({x:innerWidth/2,y:innerHeight*.6,vx:(Math.random()-.5)*16,vy:-8-Math.random()*10,r:4+Math.random()*5,h:Math.random()*360,l:1})}
-addEventListener('keydown',function(e){ks.push(e.key);ks=ks.slice(-10);if(ks.join()=='ArrowUp,ArrowUp,ArrowDown,ArrowDown,ArrowLeft,ArrowRight,ArrowLeft,ArrowRight,b,a'){boom();toast('🎮 Cheat aktiviert: +99 Pausen!');root.classList.toggle('rb')}});
-setInterval(function(){var s=Math.floor((Date.now()-T0)/1000);$('tm').textContent=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2);if(s==300)toast('💧 Pause-Tipp: Steh kurz auf, trink etwas und beweg dich!')},1000);
-dlg.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
-dlg.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)step(dx<0?1:-1)});
-if(!reduce){
-addEventListener('pointermove',function(e){hin.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(2));hin.style.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(2))});
-main.addEventListener('pointermove',function(e){var b=e.target.closest('.card');if(!b||e.pointerType=='touch')return;var r=b.getBoundingClientRect();b.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*14+'deg');b.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*14+'deg')});
-main.addEventListener('pointerout',function(e){var b=e.target.closest('.card');if(b){b.style.removeProperty('--rx');b.style.removeProperty('--ry')}})}
- 
-// Hintergrund-Partikel + Cursor-Spur
-var c=$('fx'),g=c.getContext('2d'),W,H,p=[],T=[],animId;
-function size(){W=c.width=innerWidth;H=c.height=innerHeight;p=[];for(var i=0;i<Math.floor(W/28);i++)p.push({x:Math.random()*W,y:Math.random()*H,s:8+Math.random()*14,v:.3+Math.random()*1.1})}
-size();addEventListener('resize',size);
-if(!reduce)addEventListener('pointermove',function(e){T.push({x:e.clientX,y:e.clientY,l:1});if(T.length>45)T.shift()});
-function draw(){
-g.clearRect(0,0,W,H);g.globalAlpha=.16;g.fillStyle=g.strokeStyle=acc;g.lineWidth=2;g.font='16px "Space Mono",monospace';
-p.forEach(function(d){
-if(cur==3)g.fillText(d.s>15?'1':'0',d.x,d.y);
-else if(cur==2)g.fillRect(d.x,d.y,d.s*.6,d.s*.6);
-else if(cur==4)g.fillRect(d.x,d.y,d.s*.35,d.s*2.2);
-else if(cur==5)g.fillRect(d.x,d.y,d.s*3,2);
-else if(cur==6){g.beginPath();g.arc(d.x,d.y,d.s,0,6.3);g.stroke()}
-else if(cur==7){g.beginPath();g.arc(d.x,d.y,d.s/2,0,6.3);g.fill()}
-else g.fillRect(d.x,d.y,d.s,d.s);
-d.y+=d.v*(cur==4?2.2:cur==7?-1:1);
-if(cur==7?d.y<-30:d.y>H){d.y=cur==7?H:-20;d.x=Math.random()*W}});
-T.forEach(function(q){g.globalAlpha=q.l*.7;g.beginPath();g.arc(q.x,q.y,2+6*q.l,0,6.3);g.fill();q.l-=.04});
-T=T.filter(function(q){return q.l>0});
-K.forEach(function(k){g.globalAlpha=k.l;g.fillStyle='hsl('+k.h+',90%,60%)';g.fillRect(k.x,k.y,k.r,k.r*.6);k.x+=k.vx;k.y+=k.vy;k.vy+=.35;k.vx*=.99;k.l-=.008});K=K.filter(function(k){return k.l>0});
-animId=requestAnimationFrame(draw)}
-if(!reduce)draw();
-document.addEventListener('visibilitychange',function(){if(document.hidden)cancelAnimationFrame(animId);else if(!reduce)draw()});
-</script>
+<body>
+  <div class="progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <header class="topbar">
+    <div class="navwrap">
+      <a class="brand" href="#start" aria-label="Zur Startseite"><span class="brandmark">!</span><span>SPIELSUCHT ERKENNEN</span></a>
+      <nav class="navlinks" aria-label="Hauptnavigation">
+        <a href="#grundlagen">Grundlagen</a><a href="#ursachen">Ursachen</a><a href="#warnsignale">Warnsignale</a><a href="#folgen">Folgen</a><a href="#selbstcheck">Selbstcheck</a><a href="#hilfe">Hilfe</a>
+      </nav>
+    </div>
+  </header>
+
+  <header class="hero" id="start">
+    <div class="hero-content">
+      <span class="eyebrow">Ein Schulprojekt über Gaming & Gesundheit</span>
+      <h1>MEHR ALS<br>NUR <em>EIN SPIEL.</em></h1>
+      <p class="hero-copy">Gaming verbindet, begeistert und fordert uns heraus. Doch wann wird aus einem Hobby ein Problem? Entdecke, woran du es erkennst – ohne Vorurteile und ohne Panik.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="#grundlagen">Projekt entdecken <span aria-hidden="true">↘</span></a><a class="btn btn-secondary" href="#selbstcheck">Zum Selbstcheck <span aria-hidden="true">→</span></a></div>
+      <p class="hero-note">Informieren · Reflektieren · Hilfe finden</p>
+    </div>
+    <div class="hero-art" aria-label="Symbolbild zum Thema Gaming">
+      <img class="hero-photo" src="bild1.jpg" alt="Jugendlicher am Computer" fetchpriority="high">
+      <div class="float-card"><strong>Balance statt Verbot</strong><span>Es geht um Kontrolle – nicht darum, Gaming schlechtzureden.</span></div>
+    </div>
+  </header>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Gaming ist ein Hobby</span><span>Kontrolle ist wichtig</span><span>Pausen tun gut</span><span>Hilfe holen ist Stärke</span><span>Gaming ist ein Hobby</span><span>Kontrolle ist wichtig</span><span>Pausen tun gut</span><span>Hilfe holen ist Stärke</span></div></div>
+
+  <main>
+    <section class="section" id="grundlagen">
+      <div class="section-head reveal"><span class="section-no">01 / Grundlagen</span><h2>Was ist Computerspielsucht?</h2><p class="section-intro">Entscheidend ist nicht allein die Anzahl der Spielstunden. Problematisch wird es, wenn die Kontrolle verloren geht und Gaming andere wichtige Lebensbereiche verdrängt.</p></div>
+      <div class="grid">
+        <article class="info-card reveal"><span class="card-index">01 — KONTROLLE</span><span class="open-label">↗</span><h3>Kontrollverlust</h3><p>Du kannst nur schwer aufhören oder spielst deutlich länger, als du es dir vorgenommen hast.</p><button class="card-button" data-card="0" aria-label="Mehr über Kontrollverlust erfahren">Mehr erfahren</button></article>
+        <article class="info-card reveal"><span class="card-index">02 — PRIORITÄTEN</span><span class="open-label">↗</span><h3>Andere Dinge rücken zurück</h3><p>Schule, Schlaf, Freunde, Familie oder Hobbys werden immer häufiger vernachlässigt.</p><button class="card-button" data-card="1" aria-label="Mehr über Prioritäten erfahren">Mehr erfahren</button></article>
+        <article class="info-card reveal"><span class="card-index">03 — FOLGEN</span><span class="open-label">↗</span><h3>Trotz Problemen weiterspielen</h3><p>Obwohl Gaming negative Folgen hat, wird weitergespielt oder sogar noch mehr Zeit investiert.</p><button class="card-button" data-card="2" aria-label="Mehr über Folgen erfahren">Mehr erfahren</button></article>
+      </div>
+      <div class="split" style="margin-top:58px">
+        <div class="image-frame reveal"><img src="bild1.jpg" alt="Gaming am Computer" loading="lazy"><div class="image-caption">Gaming selbst ist nicht automatisch problematisch.</div></div>
+        <div class="reveal"><span class="kicker">Hobby oder Problem?</span><h2 style="font-size:clamp(32px,4vw,48px)">Der Unterschied liegt in der Balance.</h2><p class="section-intro">Wer gerne spielt, ist nicht automatisch süchtig. Die meisten Menschen können Gaming genießen, ohne dass es ihr Leben beeinträchtigt. Eine Gaming-Störung liegt laut WHO erst bei einem anhaltenden Verhaltensmuster mit deutlichen Auswirkungen auf wichtige Lebensbereiche vor.</p><div class="bullet-list"><div class="bullet"><span class="bullet-icon">✓</span><div><h3>Gaming als Hobby</h3><p>Du kannst Pausen machen, andere Aufgaben erledigen und auch ohne Spielen Spaß haben.</p></div></div><div class="bullet"><span class="bullet-icon">!</span><div><h3>Gaming gerät außer Kontrolle</h3><p>Du willst aufhören, schaffst es aber wiederholt nicht und andere Lebensbereiche leiden darunter.</p></div></div></div></div>
+      </div>
+    </section>
+
+    <div class="feature-band"><section class="section">
+      <div class="section-head reveal"><span class="section-no">Wichtig zu wissen</span><h2>Es geht nicht nur um Stunden.</h2><p class="section-intro">Zwei Menschen können gleich lange spielen – und trotzdem ganz unterschiedliche Erfahrungen machen. Achte deshalb auch auf Schlaf, Alltag, Beziehungen und darauf, ob du selbst noch entscheiden kannst.</p></div>
+      <div class="stat-row reveal"><div class="stat"><strong>Kontrolle</strong><span>Kann ich selbst entscheiden, wann ich aufhöre?</span></div><div class="stat"><strong>Alltag</strong><span>Bleibt genug Raum für Schule, Schlaf und Freunde?</span></div><div class="stat"><strong>Wohlbefinden</strong><span>Wie fühle ich mich vor und nach dem Spielen?</span></div></div>
+    </section></div>
+
+    <section class="section" id="ursachen">
+      <div class="section-head reveal"><span class="section-no">02 / Ursachen</span><h2>Warum fangen Menschen an?</h2><p class="section-intro">Es gibt nicht den einen Grund. Oft kommen mehrere Dinge zusammen – und viele davon sind zunächst ganz normal und verständlich.</p></div>
+      <div class="grid">
+        <article class="info-card reveal"><span class="card-index">01</span><h3>Spaß & Spannung</h3><p>Spiele bieten Abenteuer, Herausforderungen, Kreativität und Erfolgserlebnisse.</p></article>
+        <article class="info-card reveal"><span class="card-index">02</span><h3>Belohnungen</h3><p>Level, Punkte, tägliche Aufgaben und neue Ziele motivieren dazu, immer weiterzuspielen.</p></article>
+        <article class="info-card reveal"><span class="card-index">03</span><h3>Gemeinschaft</h3><p>Online-Teams und Freundschaften können das Gefühl geben, dazuzugehören.</p></article>
+        <article class="info-card reveal"><span class="card-index">04</span><h3>Stress vergessen</h3><p>Manche nutzen Spiele, um Sorgen, Streit, Einsamkeit oder Langeweile kurzfristig auszublenden.</p></article>
+        <article class="info-card reveal"><span class="card-index">05</span><h3>Kein klares Ende</h3><p>Ranglisten, Events und endlose Spielrunden machen es leicht, „nur noch kurz“ weiterzumachen.</p></article>
+        <article class="info-card reveal"><span class="card-index">06</span><h3>Gewohnheit</h3><p>Wenn Spielen zur festen Reaktion auf jede freie Minute wird, können andere Aktivitäten zu kurz kommen.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="entstehung">
+      <div class="split">
+        <div class="reveal"><span class="section-no">03 / Entstehung</span><h2>Wie kann es sich entwickeln?</h2><p class="section-intro">Meist passiert es nicht von heute auf morgen. Aus einer Gewohnheit kann schrittweise ein Muster werden, das schwer zu verändern ist.</p><div class="bullet-list"><div class="bullet"><span class="bullet-icon">1</span><div><h3>Es wird immer mehr</h3><p>Die Spielzeit steigt, Pausen werden kürzer und andere Aktivitäten werden verschoben.</p></div></div><div class="bullet"><span class="bullet-icon">2</span><div><h3>Das Spiel wird zum Ausweg</h3><p>Bei Stress oder unangenehmen Gefühlen erscheint Gaming als einfachste Möglichkeit, Abstand zu bekommen.</p></div></div><div class="bullet"><span class="bullet-icon">3</span><div><h3>Der Alltag leidet</h3><p>Schlaf, Schule, Beziehungen oder Gesundheit geraten zunehmend unter Druck.</p></div></div></div></div>
+        <div class="image-frame reveal"><img src="bild2.jpg" alt="Jugendliche bei einer Freizeitaktivität" loading="lazy"><div class="image-caption">Ein abwechslungsreicher Alltag schafft Ausgleich.</div></div>
+      </div>
+    </section>
+
+    <section class="section" id="warnsignale">
+      <div class="section-head reveal"><span class="section-no">04 / Warnsignale</span><h2>Woran kannst du es erkennen?</h2><p class="section-intro">Ein einzelnes Zeichen beweist keine Sucht. Wenn mehrere Punkte über längere Zeit auftreten und Probleme verursachen, lohnt es sich, genauer hinzuschauen.</p></div>
+      <div class="warning-grid">
+        <article class="warning reveal"><span class="warning-mark">!</span><div><h3>Länger als geplant</h3><p>Aus „nur noch zehn Minuten“ werden regelmäßig mehrere Stunden.</p></div></article>
+        <article class="warning reveal"><span class="warning-mark">!</span><div><h3>Andere Dinge vergessen</h3><p>Hausaufgaben, Training, Schlaf oder Treffen mit Freunden fallen aus.</p></div></article>
+        <article class="warning reveal"><span class="warning-mark">!</span><div><h3>Gereizt ohne Gaming</h3><p>Ohne Spielen bist du auffällig nervös, unruhig oder schlecht gelaunt.</p></div></article>
+        <article class="warning reveal"><span class="warning-mark">!</span><div><h3>Spielzeit verheimlichen</h3><p>Du lügst darüber, wie lange oder wie oft du spielst.</p></div></article>
+      </div>
+      <div class="split" style="margin-top:48px">
+        <div class="image-frame reveal"><img src="bild3.jpg" alt="Jugendlicher spielt spät am Computer" loading="lazy"><div class="image-caption">Wenn Gaming den Schlaf verdrängt, ist das ein Warnsignal.</div></div>
+        <div class="interactive reveal" id="hoursTool"><h3>Dein Gaming-Alltag</h3><p>Bewege den Regler und überlege, wie viel Zeit Gaming an einem normalen Tag einnimmt.</p><div class="range-head"><label for="hours">Spielzeit pro Tag</label><output class="range-value" id="hoursValue" for="hours">2 Std.</output></div><input id="hours" type="range" min="0" max="12" value="2" step="1"><div class="range-labels"><span>0 Stunden</span><span>12+ Stunden</span></div><div class="range-result" id="hoursText" aria-live="polite">Überlege, ob genug Zeit für Schlaf, Schule, Bewegung und Freunde bleibt.</div><p class="note">Dieser Regler ist nur eine Reflexionshilfe. Aus der Stundenzahl allein lässt sich keine Abhängigkeit ableiten.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="folgen">
+      <div class="section-head reveal"><span class="section-no">05 / Folgen</span><h2>Was kann passieren?</h2><p class="section-intro">Wenn Gaming dauerhaft außer Kontrolle gerät, können verschiedene Lebensbereiche betroffen sein.</p></div>
+      <div class="grid">
+        <article class="info-card reveal"><span class="card-index">KÖRPER</span><h3>Müdigkeit & Verspannung</h3><p>Zu wenig Schlaf, Kopfschmerzen, trockene Augen und wenig Bewegung können den Körper belasten.</p></article>
+        <article class="info-card reveal"><span class="card-index">PSYCHE</span><h3>Stress & Gereiztheit</h3><p>Streit, Druck und das Gefühl, nicht aufhören zu können, können das Wohlbefinden beeinträchtigen.</p></article>
+        <article class="info-card reveal"><span class="card-index">SOZIALES LEBEN</span><h3>Schule & Beziehungen</h3><p>Leistungen können sinken und Kontakte zu Familie oder Freunden können weniger werden.</p></article>
+      </div>
+      <div class="image-frame reveal" style="margin-top:28px"><img src="bild5.jpg" alt="Symbolbild zum Alltag und Wohlbefinden" loading="lazy"><div class="image-caption">Ein gesundes Gleichgewicht lässt Platz für viele Interessen.</div></div>
+    </section>
+
+    <section class="section" id="praevention">
+      <div class="section-head reveal"><span class="section-no">06 / Prävention</span><h2>So behältst du die Balance.</h2><p class="section-intro">Du musst Gaming nicht aufgeben. Kleine, realistische Regeln können helfen, dass Spielen ein Teil deines Lebens bleibt – und nicht alles bestimmt.</p></div>
+      <div class="grid">
+        <article class="info-card reveal"><span class="card-index">01 — PLANEN</span><h3>Vorher entscheiden</h3><p>Lege vor dem Start fest, wann du aufhören möchtest. Ein Wecker kann dich daran erinnern.</p></article>
+        <article class="info-card reveal"><span class="card-index">02 — PAUSIEREN</span><h3>Regelmäßig aufstehen</h3><p>Trink Wasser, bewege dich und gönne deinen Augen eine Pause.</p></article>
+        <article class="info-card reveal"><span class="card-index">03 — AUSGLEICH</span><h3>Andere Interessen pflegen</h3><p>Triff Freunde, mach Sport, hör Musik oder probiere etwas Neues aus.</p></article>
+        <article class="info-card reveal"><span class="card-index">04 — SCHLAF</span><h3>Ruhezeiten schützen</h3><p>Beende Gaming rechtzeitig, damit Schlaf und Erholung nicht zu kurz kommen.</p></article>
+        <article class="info-card reveal"><span class="card-index">05 — GEFÜHLE</span><h3>Darüber sprechen</h3><p>Wenn du spielst, um Sorgen zu vergessen, erzähle jemandem, was dich belastet.</p></article>
+        <article class="info-card reveal"><span class="card-index">06 — HILFE</span><h3>Früh Unterstützung holen</h3><p>Du musst nicht warten, bis alles schwierig wird. Sprich mit einer Person, der du vertraust.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="selbstcheck">
+      <div class="quiz-layout">
+        <div class="quiz-side reveal"><span class="section-no">07 / Interaktiver Selbstcheck</span><h2>Wie läuft es bei dir?</h2><p class="section-intro">Beantworte sechs kurze Fragen ehrlich für dich selbst. Es gibt keine richtigen oder falschen Antworten.</p><p class="note">Deine Antworten werden nicht gespeichert oder übertragen.</p></div>
+        <div class="quiz-box reveal">
+          <div id="quizQuestions">
+            <div class="quiz-top"><span id="questionCount">FRAGE 1 VON 6</span><span id="questionPercent">17 %</span></div>
+            <div class="quiz-progress"><span id="questionBar"></span></div>
+            <h3 class="quiz-question" id="questionText">Ich spiele oft länger, als ich wollte.</h3>
+            <div class="answers"><button class="answer" data-answer="yes">Ja</button><button class="answer" data-answer="no">Nein</button></div>
+          </div>
+          <div class="quiz-result" id="quizResult" aria-live="polite">
+            <span class="result-label">Deine Reflexion</span><h3 id="resultTitle">Danke fürs Mitmachen.</h3><p id="resultText"></p><p class="note">Dieser Selbstcheck ist kein medizinischer Test und stellt keine Diagnose. Wenn dich dein Spielverhalten belastet, sprich mit einer Vertrauensperson oder Beratungsstelle – unabhängig von deinem Ergebnis.</p>
+            <div class="quiz-actions"><button id="restartQuiz">Noch einmal machen</button><button id="goHelp">Hilfe & Anlaufstellen ansehen</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hilfe">
+      <div class="help-panel reveal">
+        <div><span class="kicker">08 / Hilfe & Unterstützung</span><h2>Du musst damit nicht allein bleiben.</h2><p class="section-intro">Wenn du dir Sorgen machst, sprich mit Eltern, Freunden, Lehrkräften oder der Schulsozialarbeit. Sich Hilfe zu holen ist kein Zeichen von Schwäche.</p><div class="help-number"><a href="tel:116111">116 111</a></div><p style="color:#d4deed;margin:0">Nummer gegen Kummer · Kinder- und Jugendtelefon</p><p style="color:#aab8cd;font-size:13px">Kostenlos und anonym. Telefonische Beratung: Montag bis Samstag, 14–20 Uhr.</p><a class="btn btn-primary" href="https://www.nummergegenkummer.de/kinder-und-jugendberatung/" target="_blank" rel="noopener">Online-Beratung öffnen ↗</a></div>
+        <div class="help-details"><a class="help-link" href="https://www.dhs.de/" target="_blank" rel="noopener">Deutsche Hauptstelle für Suchtfragen <span>↗</span></a><a class="help-link" href="https://www.check-dein-spiel.de/" target="_blank" rel="noopener">Check dein Spiel <span>↗</span></a><a class="help-link" href="https://www.who.int/standards/classifications/frequently-asked-questions/gaming-disorder" target="_blank" rel="noopener">WHO: Gaming Disorder <span>↗</span></a></div>
+      </div>
+      <div class="sources reveal"><a href="https://www.who.int/standards/classifications/frequently-asked-questions/gaming-disorder" target="_blank" rel="noopener">Quelle: Weltgesundheitsorganisation (WHO)</a><a href="https://www.nummergegenkummer.de/kinder-und-jugendberatung/" target="_blank" rel="noopener">Quelle: Nummer gegen Kummer</a><a href="https://www.dhs.de/" target="_blank" rel="noopener">Quelle: DHS</a></div>
+    </section>
+  </main>
+
+  <footer><div class="footer-inner"><span><strong>Spielsucht erkennen</strong> · Ein Schulprojekt zur Aufklärung über Gaming und Gesundheit.</span><span>Informieren statt verurteilen · <a href="#start">Nach oben ↑</a></span></div></footer>
+
+  <dialog id="infoDialog" aria-labelledby="dialogTitle"><div class="modal-inner"><span class="modal-kicker" id="dialogKicker">Mehr erfahren</span><h3 id="dialogTitle"></h3><p id="dialogText"></p><div class="modal-actions"><button id="dialogClose" class="close">Verstanden</button></div></div></dialog>
+
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Scroll-Fortschritt
+      const progress = $("scrollProgress");
+      const updateProgress = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+      };
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      window.addEventListener("resize", updateProgress);
+      updateProgress();
+
+      // Aktiver Navigationspunkt
+      const sections = [...document.querySelectorAll("main section[id]")];
+      const navLinks = [...document.querySelectorAll(".navlinks a")];
+      if ("IntersectionObserver" in window) {
+        const navObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach((link) => link.classList.toggle("active", link.hash === "#" + entry.target.id));
+          });
+        }, { rootMargin: "-35% 0px -55% 0px" });
+        sections.forEach((section) => navObserver.observe(section));
+      }
+
+      // Sanfte Einblendungen
+      const revealItems = document.querySelectorAll(".reveal");
+      if (!reducedMotion && "IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealItems.forEach((item) => revealObserver.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add("visible"));
+      }
+
+      // Karten-Dialog
+      const cardDetails = [
+        ["Kontrollverlust", "Computerspielsucht bedeutet nicht einfach, dass jemand viel spielt. Ein wichtiges Merkmal ist, dass die Person die Kontrolle über Beginn, Dauer oder Ende des Spielens verliert und wiederholt länger spielt als beabsichtigt."],
+        ["Andere Dinge rücken zurück", "Gaming bekommt eine immer höhere Priorität als andere Interessen und alltägliche Aufgaben. Schule, Familie, Freundschaften, Schlaf oder Hobbys können darunter leiden."],
+        ["Trotz Problemen weiterspielen", "Ein weiteres Warnzeichen ist, dass jemand trotz erkennbarer negativer Folgen weiterspielt oder sogar noch mehr Zeit investiert. Für eine Diagnose müssen Fachleute das gesamte Muster und die Auswirkungen beurteilen."]
+      ];
+      const dialog = $("infoDialog");
+      document.querySelectorAll("[data-card]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const detail = cardDetails[Number(button.dataset.card)];
+          $("dialogKicker").textContent = "Grundlagen · Mehr erfahren";
+          $("dialogTitle").textContent = detail[0];
+          $("dialogText").textContent = detail[1];
+          dialog.showModal();
+        });
+      });
+      $("dialogClose").addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+
+      // Spielzeit-Regler: keine Diagnose anhand der Stundenzahl
+      const hours = $("hours");
+      const hoursValue = $("hoursValue");
+      const hoursText = $("hoursText");
+      const updateHours = () => {
+        const value = Number(hours.value);
+        hoursValue.textContent = value + (value === 1 ? " Std." : " Std.");
+        const messages = [
+          "Du hast hier 0 Stunden eingestellt. Überlege, womit du deine Freizeit füllst und ob du mit deiner Balance zufrieden bist.",
+          "Du hast hier 1–2 Stunden eingestellt. Achte darauf, ob genug Zeit für Schlaf, Schule, Bewegung und Freunde bleibt.",
+          "Du hast hier 3–4 Stunden eingestellt. Plane bewusst Pausen und prüfe, ob andere Aufgaben trotzdem gut Platz finden.",
+          "Du hast hier 5–7 Stunden eingestellt. Es kann hilfreich sein, deine Woche anzuschauen und feste Zeiten für andere Aktivitäten einzuplanen.",
+          "Du hast hier 8 oder mehr Stunden eingestellt. Wenn Schlaf, Schule oder Beziehungen darunter leiden, sprich mit jemandem darüber."
+        ];
+        const index = value === 0 ? 0 : value <= 2 ? 1 : value <= 4 ? 2 : value <= 7 ? 3 : 4;
+        hoursText.textContent = messages[index];
+      };
+      hours.addEventListener("input", updateHours);
+      updateHours();
+
+      // Sechs Fragen aus dem ursprünglichen Schulprojekt
+      const questions = [
+        "Ich spiele oft länger, als ich wollte.",
+        "Schule, Hobbys oder Freunde kommen wegen des Spielens zu kurz.",
+        "Ohne Spiel bin ich gereizt oder nervös.",
+        "Ich sage anderen, dass ich weniger spiele, als es stimmt.",
+        "Ich spiele, um Stress oder schlechte Gefühle zu vergessen.",
+        "Ich schlafe wegen des Spielens zu wenig."
+      ];
+      let currentQuestion = 0;
+      let yesAnswers = 0;
+      const questionText = $("questionText");
+      const questionCount = $("questionCount");
+      const questionPercent = $("questionPercent");
+      const questionBar = $("questionBar");
+      const questionArea = $("quizQuestions");
+      const resultArea = $("quizResult");
+
+      function renderQuestion() {
+        questionText.textContent = questions[currentQuestion];
+        questionCount.textContent = "FRAGE " + (currentQuestion + 1) + " VON " + questions.length;
+        const percent = Math.round(((currentQuestion + 1) / questions.length) * 100);
+        questionPercent.textContent = percent + " %";
+        questionBar.style.width = percent + "%";
+      }
+      function showResult() {
+        questionArea.hidden = true;
+        resultArea.classList.add("show");
+        $("resultTitle").textContent = yesAnswers >= 4 ? "Nimm deine Antworten ernst." : yesAnswers >= 2 ? "Ein guter Moment zum Nachdenken." : "Danke fürs Reflektieren.";
+        $("resultText").textContent = yesAnswers >= 4
+          ? "Du hast mehrere Situationen mit Ja beantwortet. Das bedeutet nicht automatisch, dass du süchtig bist. Es kann aber sinnvoll sein, mit einer Vertrauensperson zu sprechen und gemeinsam auf deine Spielgewohnheiten zu schauen."
+          : yesAnswers >= 2
+            ? "Einige deiner Antworten können Hinweise darauf sein, dass Gaming manchmal zu viel Raum einnimmt. Beobachte, wie es dir damit geht, und probiere bewusste Pausen und klare Grenzen aus."
+            : "Deine Antworten zeigen in diesem kurzen Selbstcheck nur wenige der abgefragten Warnzeichen. Achte weiterhin auf eine gute Balance zwischen Gaming und anderen Lebensbereichen.";
+      }
+      document.querySelectorAll("[data-answer]").forEach((button) => {
+        button.addEventListener("click", () => {
+          if (button.dataset.answer === "yes") yesAnswers++;
+          currentQuestion++;
+          if (currentQuestion < questions.length) renderQuestion();
+          else showResult();
+        });
+      });
+      $("restartQuiz").addEventListener("click", () => {
+        currentQuestion = 0;
+        yesAnswers = 0;
+        resultArea.classList.remove("show");
+        questionArea.hidden = false;
+        renderQuestion();
+      });
+      $("goHelp").addEventListener("click", () => {
+        $("hilfe").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+      });
+      renderQuestion();
+    })();
+  </script>
 </body>
 </html>
- 
